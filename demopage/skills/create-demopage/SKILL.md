@@ -1,6 +1,6 @@
 ---
 name: create-demopage
-description: Build or deepen the user's DemoPage (a live, narrated demo of their product for website visitors) by mapping the product's pages from its code, then approving the ones buyers should see. Use when the user asks to create, build, improve, or fix their DemoPage or product demo, or to add pages from a repo to DemoPage.
+description: Build or deepen the user's DemoPage (a live, narrated demo of their product for website visitors) by mapping the product's pages from its code, then approving the ones buyers should see. Use when the user asks to create, build, improve, or fix their DemoPage or product demo, to add pages from a repo to DemoPage, or to put the DemoPage demo button on their website.
 ---
 
 # Create a DemoPage from the product's code
@@ -17,8 +17,11 @@ The DemoPage MCP server (`demopage`) acts for the one vendor account the user si
 | `demopage_approve_pages` | Approve (or hold) pages by id. Before go-live, this also turns the demo link on. |
 | `demopage_check_pages` | Load every approved page in a demo browser, the way demos open them. |
 | `demopage_read_site` | Read the public website again (only before go-live). |
+| `demopage_verify_site` | When the link is waiting because the sign-up email is not on the website's domain: the one line to publish on the website, and a check for it. |
 | `demopage_get_link` | The demo link and the embed snippet for the website. |
 | `demopage_results` | The last 30 days: visits, live demos, questions asked most, pages kept out, leads. |
+| `demopage_list_leads` | Leads as CRM-ready records, newest first, for copying into a CRM (see the `demopage-leads-to-crm` skill). |
+| `demopage_get_lead` | One lead in full: the record, their newest live demo, and colleagues from the same company. |
 
 ## Ground rules
 
@@ -37,7 +40,7 @@ First verify that this client has a filesystem or attached source it can inspect
 Call `demopage_status`.
 
 - If the call asks the user to sign in, tell them their AI tool will open "Sign in with DemoPage"; they sign in with their DemoPage account and choose Allow.
-- If there is no account: send the user to https://app.demopage.io/signup to start free with their work email (or https://demopage.io/early-access to talk to the team), then stop.
+- If there is no account: send the user to https://app.demopage.io/signup to start free with their work email, or with a personal email such as Gmail plus their product's website (or https://demopage.io/early-access to talk to the team). They confirm the email from their inbox; you can't do that for them. Offer to map the pages meanwhile (steps 2 and 3 need no account) and keep the map in this conversation, not in a file. When they say the account is confirmed, call `demopage_status` again and carry on from step 4.
 - If `reading` is true, DemoPage is still reading the public website. Carry on mapping; import once it finishes.
 - Note the `website` domain. All addresses must be on it.
 
@@ -77,7 +80,7 @@ Call `demopage_import_pages` with the pages, in batches of up to 100, and a `not
 
 Show the added pages as a short table: title, address, signed in or not, and the visible text you'll check for. Ask which to approve. Then call `demopage_approve_pages` with exactly those ids.
 
-- Before go-live, approving turns the demo link on. If the answer says the link is waiting, the user either confirms their email (they got a link) or DemoPage is reviewing the sign-up.
+- Before go-live, approving turns the demo link on. If the answer says the link is waiting, the user confirms their email (they got a link), or the sign-up email is not on the website's domain. In that case call `demopage_verify_site`: it returns one line and the file to publish it in (`/.well-known/demopage-verify.txt` on the website). If this repository holds that website, offer to add the file, with exactly that line as its only content, in the folder the site serves static files from (`public/`, `static/`, or the web root). Only on the user's yes; never commit or deploy for them. After they deploy, call `demopage_verify_site` again. If the website is not in this repository, give the user the line and where it goes. Without it, DemoPage reviews the sign-up by hand.
 - Signed-in pages need a demo login for the product. If `demopage_status` says there is none, tell the user to add one in the portal, step 5, at https://app.demopage.io/portal. Never ask them to paste a password to you.
 
 ### 6. Check and fix
@@ -86,9 +89,18 @@ Approved pages are checked in a demo browser automatically; you can also call `d
 
 For each failed page, read its note. Usually the `expect` text isn't on the page as loaded (translated, dynamic, or behind a tab), or the address redirects. Find better static text or the right address in the code, and send the page again with `demopage_import_pages` using the same `url`. That corrects it and holds it for approval again; ask the user before approving it again. Pages that keep failing stay out of demos, and that's fine.
 
-### 7. Hand over
+### 7. Hand over, and offer to add the button
 
 Call `demopage_get_link` and give the user the demo link and the one-line embed snippet, which goes before `</body>` on any page of their website. Summarize: pages approved, signed-in pages, pages that failed and why, and anything the user still has to do (confirm email, add a demo login).
+
+If the link is live and this repository holds the website the snippet belongs on, offer to add it. Only when the user says yes:
+
+- Put the snippet exactly as `demopage_get_link` returned it in the one shared place every public page uses: the root layout or document (`app/layout.tsx`, `pages/_document.tsx`, `index.html`, `base.html`, `application.html.erb`, `app.blade.php`, `default.vue`). In Next.js, use `next/script` with the same `src` and `data-demo`.
+- Add it to the marketing site, not to the signed-in product, unless the user asks for that.
+- Change nothing else. Leave the change uncommitted, or on a branch if the user works that way, and tell them which file changed and that the button appears once they deploy it.
+- The demo opens only on the website's own domains. If the site is served from another domain, tell the user to add it under Demo settings, Embed on your site, in the portal.
+
+If the website is not in this repository, say where the snippet goes and stop there.
 
 ## Improving an existing DemoPage
 

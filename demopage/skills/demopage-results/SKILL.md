@@ -13,4 +13,4 @@ description: Summarize how the user's DemoPage demos are doing (visits, live dem
    - the latest leads: email, company, and what they wanted.
 3. Suggest the next move. For each top question the demo couldn't answer well, and each page kept out, name the screen in this repo that answers it, if there is one. Offer to import or correct those pages with `demopage_import_pages`; the user approves them before they go live.
 
-Lead emails are the vendor's own leads. Show them only to the user, and never copy them into files, commits, or other tools unless the user asks.
+Lead emails are the vendor's own leads. Show them only to the user, and never copy them into files, commits, or other tools unless the user asks. To copy leads into a CRM, use the `demopage-leads-to-crm` skill.

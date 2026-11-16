@@ -11,8 +11,9 @@ It works in Cursor, Claude Code, Codex, and ChatGPT.
 - **The DemoPage MCP server** at `https://app.demopage.io/mcp`. It acts for your DemoPage account only, after you choose "Sign in with DemoPage" and allow the tool.
 - **`create-demopage` skill.** Maps the repo, imports the pages, asks you what to approve, then fixes pages that fail their check.
 - **`demopage-results` skill.** Summarizes demo visits, leads, and what buyers asked, and suggests which screens to add next.
+- **`demopage-leads-to-crm` skill.** Copies your DemoPage leads into the CRM connected to the same AI tool, as contacts with a note of what each lead saw and asked, after you confirm which ones.
 
-The same two guides are offered as prompts by the MCP server, so a tool connected without the plugin gets them too.
+The same three guides are offered as prompts by the MCP server, so a tool connected without the plugin gets them too.
 
 ## What gets sent, and what doesn't
 
@@ -98,8 +99,11 @@ You can see and disconnect every connected tool in the portal, step 6. Resetting
 | `demopage_approve_pages` | Approves or holds pages. Before go-live, this also turns the demo link on. |
 | `demopage_check_pages` | Loads every approved page in a demo browser. |
 | `demopage_read_site` | Reads your public website again (before go-live). |
+| `demopage_verify_site` | When the link waits because the sign-up email is not on the website's domain: the one line to publish on the website, and a check for it. |
 | `demopage_get_link` | Your demo link and the embed snippet for your website. |
 | `demopage_results` | The last 30 days of visits, demos, questions, pages kept out, and leads. |
+| `demopage_list_leads` | Leads as CRM-ready records, newest first, to copy into a CRM. Starter and above. |
+| `demopage_get_lead` | One lead in full: the record, their newest live demo, and colleagues from the same company. |
 
 ## Privacy and terms
 
