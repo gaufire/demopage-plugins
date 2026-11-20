@@ -4,9 +4,17 @@ Plugins for AI coding tools, published by AtomsAI.
 
 | Plugin | What it does |
 | --- | --- |
-| [DemoPage](demopage/README.md) | Builds a live, narrated demo of your product from its code. |
+| [DemoPage](demopage/README.md) | Build and embed a live AI product demo from your code, track buyer Q&A, and sync demo leads to CRM. |
 
 This repository is a plugin marketplace for Cursor, Claude Code, and Codex.
+
+## Zero-auth quick start (no sign-in required)
+
+Try DemoPage's read-only public MCP server immediately (audit any SaaS website, generate embed snippets, check live demo integrations):
+
+- Streamable HTTP MCP: `https://app.demopage.io/mcp/public`
+- Public Server Card: `https://app.demopage.io/.well-known/mcp/public-server-card.json`
+- Agent quickstart: `https://demopage.io/agents.md`
 
 ## Add it
 

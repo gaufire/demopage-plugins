@@ -1,8 +1,8 @@
 {
   "name": "demopage",
   "displayName": "DemoPage",
-  "version": "0.4.0",
-  "description": "Build a deep, detailed DemoPage for your product from its code: map every page, write what each one does, approve what buyers see, and get a live narrated demo link for your website.",
+  "version": "0.5.0",
+  "description": "Build, embed, and manage a live, narrated AI product demo for your SaaS website from your codebase: map app routes, approve screens, verify browser readiness, get your website embed snippet, read buyer questions, and sync qualified demo leads to your CRM.",
   "author": {
     "name": "AtomsAI",
     "url": "https://demopage.io"
@@ -10,5 +10,21 @@
   "homepage": "https://demopage.io",
   "repository": "https://github.com/gaufire/demopage-plugins",
   "license": "MIT",
-  "keywords": ["demo", "product demo", "sales", "presales", "onboarding", "mcp"]
+  "keywords": [
+    "interactive demo",
+    "ai demo",
+    "product demo",
+    "saas demo",
+    "product tour",
+    "sales engineering",
+    "presales",
+    "onboarding",
+    "demo automation",
+    "website embed",
+    "lead capture",
+    "crm sync",
+    "navattic alternative",
+    "storylane alternative",
+    "mcp"
+  ]
 }
