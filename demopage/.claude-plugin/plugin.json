@@ -1,7 +1,7 @@
 {
   "name": "demopage",
   "displayName": "DemoPage",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Build, embed, and manage a live, narrated AI product demo for your SaaS website from your codebase: map app routes, approve screens, verify browser readiness, get your website embed snippet, read buyer questions, and sync qualified demo leads to your CRM.",
   "author": {
     "name": "AtomsAI",
