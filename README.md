@@ -1,41 +1,50 @@
-# AtomsAI plugins
+# DemoPage plugins & MCP server
 
-Plugins for AI coding tools, published by AtomsAI.
+Official DemoPage plugins and Model Context Protocol (MCP) server packaging for **Cursor**, **Claude Code**, **Codex**, and **ChatGPT**.
 
 | Plugin | What it does |
 | --- | --- |
-| [DemoPage](demopage/README.md) | Build and embed a live AI product demo from your code, track buyer Q&A, and sync demo leads to CRM. |
+| [DemoPage](demopage/README.md) | Maps your codebase into a live, read-only AI product demo with docs-cited Q&A, embeds behind your Book a demo button, and syncs leads to CRM. |
 
-This repository is a plugin marketplace for Cursor, Claude Code, and Codex.
+- **Docs:** [DemoPage MCP Server](https://demopage.io/docs/mcp) · [Next.js & React Embed Guide](https://demopage.io/docs/nextjs) · [Security](https://demopage.io/security)
+- **Official MCP Registry:** `io.demopage/demopage`
+- **Vendor MCP server (OAuth 2.1 + PKCE):** `https://app.demopage.io/mcp`
+- **Zero-auth public MCP server (no sign-in):** `https://app.demopage.io/mcp/public`
 
-## Zero-auth quick start (no sign-in required)
+## Install
 
-Try DemoPage's read-only public MCP server immediately (audit any SaaS website, generate embed snippets, check live demo integrations):
-
-- Streamable HTTP MCP: `https://app.demopage.io/mcp/public`
-- Public Server Card: `https://app.demopage.io/.well-known/mcp/public-server-card.json`
-- Agent quickstart: `https://demopage.io/agents.md`
-
-## Add it
-
-Claude Code:
+### Claude Code
 
 ```bash
 claude plugin marketplace add gaufire/demopage-plugins
 claude plugin install demopage@atomsai
 ```
 
-Codex:
+Or connect the MCP servers directly:
+
+```bash
+claude mcp add --transport http demopage https://app.demopage.io/mcp
+claude mcp add --transport http demopage-public https://app.demopage.io/mcp/public
+```
+
+### Codex
 
 ```bash
 codex plugin marketplace add gaufire/demopage-plugins
 ```
 
-Then install DemoPage from the Plugins directory.
+Or connect the MCP server directly:
 
-Cursor: install DemoPage from the Cursor Marketplace, or copy the `demopage` folder to `~/.cursor/plugins/local/demopage` and run **Developer: Reload Window**.
+```bash
+codex mcp add demopage --url https://app.demopage.io/mcp
+codex mcp login demopage
+```
 
-See the [DemoPage plugin README](demopage/README.md) for ChatGPT and for connecting the MCP server on its own.
+### Cursor
+
+Install DemoPage from the Cursor Marketplace, copy the `demopage` folder to `~/.cursor/plugins/local/demopage` and reload, or add `https://app.demopage.io/mcp` to `.cursor/mcp.json`.
+
+See the [DemoPage plugin README](demopage/README.md) for ChatGPT, VS Code, Windsurf, and full tool documentation.
 
 ## Layout
 

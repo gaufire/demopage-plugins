@@ -1,14 +1,15 @@
 # DemoPage plugin
 
-Published under the AtomsAI developer identity. DemoPage is operated by SaaS Labs US, Inc.; its legal operator and contact details are on the [Privacy Policy](https://demopage.io/privacy) and [Terms of Service](https://demopage.io/terms).
+Official [DemoPage](https://demopage.io) plugin and MCP server (`io.demopage/demopage`), operated by SaaS Labs US, Inc. ([Privacy Policy](https://demopage.io/privacy) · [Terms of Service](https://demopage.io/terms) · [MCP Docs](https://demopage.io/docs/mcp) · [Next.js Guide](https://demopage.io/docs/nextjs)).
 
-[DemoPage](https://demopage.io) gives your website visitors a live, narrated demo inside your real product. This plugin lets your AI coding tool build that demo from your code. It maps every screen from your routes, navigation, UI text, and end-to-end tests, writes what each page lets a customer do, and sends the pages to your DemoPage as candidates. You approve the ones buyers should see, and your demo link turns on.
+[DemoPage](https://demopage.io) gives your website visitors a live, narrated demo inside your real product in an isolated read-only browser, with Q&A cited strictly from your approved docs. This plugin lets your AI coding tool build that demo from your code. It maps every screen from your routes, navigation, UI text, and end-to-end tests, writes what each page lets a customer do, and sends the pages to your DemoPage as candidates. You approve the ones buyers should see, and your demo link turns on.
 
-It works in Cursor, Claude Code, Codex, and ChatGPT.
+It works in Cursor, Claude Code, Codex, VS Code, Windsurf, and ChatGPT.
 
 ## What's inside
 
-- **The DemoPage MCP server** at `https://app.demopage.io/mcp`. It acts for your DemoPage account only, after you choose "Sign in with DemoPage" and allow the tool.
+- **The DemoPage vendor MCP server** at `https://app.demopage.io/mcp` (OAuth 2.1 + PKCE). It acts for your DemoPage account only, after you choose "Sign in with DemoPage" and allow the tool.
+- **The zero-auth public MCP server** at `https://app.demopage.io/mcp/public` (no sign-in or API key). Audits any SaaS website live, looks up 450+ published SaaS grades, compares interactive demo tools, and generates Next.js/React/Webflow embed code.
 - **`create-demopage` skill.** Maps the repo, imports the pages, asks you what to approve, then fixes pages that fail their check.
 - **`demopage-results` skill.** Summarizes demo visits, leads, and what buyers asked, and suggests which screens to add next.
 - **`demopage-leads-to-crm` skill.** Copies your DemoPage leads into the CRM connected to the same AI tool, as contacts with a note of what each lead saw and asked, after you confirm which ones.
