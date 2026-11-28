@@ -1,16 +1,16 @@
 {
-  "name": "atomsai",
+  "name": "demopage",
   "owner": {
-    "name": "AtomsAI"
+    "name": "DemoPage"
   },
   "metadata": {
-    "description": "AtomsAI plugins for AI coding tools."
+    "description": "DemoPage plugins for AI coding tools."
   },
   "plugins": [
     {
       "name": "demopage",
       "source": "./demopage",
-      "description": "Build and embed a live AI product demo from your code, track buyer Q&A, and sync demo leads to CRM.",
+      "description": "Build a deep, detailed DemoPage for your product from its code, and get a live narrated demo link for your website.",
       "category": "productivity"
     }
   ]

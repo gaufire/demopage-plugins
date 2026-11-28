@@ -19,7 +19,7 @@ Official DemoPage plugins and Model Context Protocol (MCP) server packaging for 
 
 ```bash
 claude plugin marketplace add gaufire/demopage-plugins
-claude plugin install demopage@atomsai
+claude plugin install demopage@demopage
 ```
 
 Or connect the MCP servers directly:

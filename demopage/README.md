@@ -48,7 +48,7 @@ Add the AtomsAI marketplace, then install the plugin:
 
 ```bash
 claude plugin marketplace add gaufire/demopage-plugins
-claude plugin install demopage@atomsai
+claude plugin install demopage@demopage
 ```
 
 To try it from a local copy, run `claude --plugin-dir ./demopage`. Then run `/mcp`, pick `demopage`, and choose **Authenticate**.
@@ -105,6 +105,9 @@ You can see and disconnect every connected tool in the portal, step 6. Resetting
 | `demopage_results` | The last 30 days of visits, demos, questions, pages kept out, and leads. |
 | `demopage_list_leads` | Leads as CRM-ready records, newest first, to copy into a CRM. Starter and above. |
 | `demopage_get_lead` | One lead in full: the record, their newest live demo, and colleagues from the same company. |
+| `demopage_prepare_demo` | Records a demo tailored to a new lead before the first call. Growth and above, with the feature on in Demo settings. |
+
+Every tool's input schema has examples. Import, approve, check, read the site, and prepare a demo accept an `idempotency_key`: retry with the same key and the first result comes back without running twice. A failed call returns JSON with `ok: false`, a `code`, a `message`, a `docs_url`, and `retryable`.
 
 ## Privacy and terms
 
