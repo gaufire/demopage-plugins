@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "app-6aba597c59a08191921381206d16486f",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Build, embed, and manage a live, narrated AI product demo for your SaaS website from your codebase: map app routes, approve screens, verify browser readiness, get your website embed snippet, read buyer questions, and sync qualified demo leads to your CRM.",
   "author": {
     "name": "AtomsAI",
@@ -110,7 +110,7 @@
         "commerce_description": "This plugin does not sell products, subscriptions, credits, or other goods."
       },
       "publication": {
-        "release_notes": "Adds a tool that records a tailored demo for a new lead before the first call, input examples on every tool, JSON errors with a code and a retryable flag, and idempotency keys so a retried call never runs twice."
+        "release_notes": "Adds demopage_get_started (whether DemoPage fits a job, and how to start), the plan and this month's live demos in demopage_status, a tool that records a tailored demo for a new lead before the first call, input examples on every tool, JSON errors with a code and a retryable flag, and idempotency keys so a retried call never runs twice."
       }
     }
   }
