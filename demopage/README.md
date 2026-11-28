@@ -44,7 +44,7 @@ Then open **Settings → MCP** and choose **Connect** next to `demopage`.
 
 ### Claude Code
 
-Add the AtomsAI marketplace, then install the plugin:
+Add the DemoPage marketplace, then install the plugin:
 
 ```bash
 claude plugin marketplace add gaufire/demopage-plugins
@@ -57,7 +57,7 @@ For the MCP server alone: `claude mcp add --transport http demopage https://app.
 
 ### Codex
 
-Add the AtomsAI marketplace, then install DemoPage from the Plugins directory:
+Add the DemoPage marketplace, then install DemoPage from the Plugins directory:
 
 ```bash
 codex plugin marketplace add gaufire/demopage-plugins

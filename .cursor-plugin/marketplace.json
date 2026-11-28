@@ -10,8 +10,7 @@
     {
       "name": "demopage",
       "source": "demopage",
-      "description": "Build a deep, detailed DemoPage for your product from its code, and get a live narrated demo link for your website.",
-      "logo": "demopage/assets/logo.svg"
+      "description": "Build a deep, detailed DemoPage for your product from its code, and get a live narrated demo link for your website."
     }
   ]
 }

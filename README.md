@@ -59,7 +59,7 @@ See the [DemoPage plugin README](demopage/README.md) for ChatGPT, VS Code, Winds
 - `.cursor-plugin/marketplace.json` is read by Cursor.
 - `.claude-plugin/marketplace.json` is read by Claude Code.
 - `.agents/plugins/marketplace.json` is read by Codex and ChatGPT.
-- Each plugin carries a portable `plugin.json` and `mcp.json` ([Agent Plugins 1.0](https://agent-plugins.org), read by Cursor and Codex), plus `.claude-plugin/plugin.json` and `.mcp.json` for Claude Code.
+- Each plugin carries a portable `plugin.json` and `mcp.json` ([Agent Plugins 1.0](https://agent-plugins.org), read by Codex and ChatGPT), `.cursor-plugin/plugin.json` and `.cursor-plugin/mcp.json` for Cursor (Cursor's own MCP format), and `.claude-plugin/plugin.json` and `.mcp.json` for Claude Code.
 
 ## License
 

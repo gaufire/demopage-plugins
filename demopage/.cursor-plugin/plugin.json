@@ -1,0 +1,35 @@
+{
+  "name": "demopage",
+  "displayName": "DemoPage",
+  "version": "0.7.0",
+  "description": "Build, embed, and manage a live, narrated AI product demo for your SaaS website from your codebase: map app routes, approve screens, verify browser readiness, get your website embed snippet, read buyer questions, and sync qualified demo leads to your CRM.",
+  "author": {
+    "name": "DemoPage",
+    "email": "hello@demopage.io"
+  },
+  "publisher": "DemoPage",
+  "homepage": "https://demopage.io",
+  "repository": "https://github.com/gaufire/demopage-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "category": "integrations",
+  "tags": ["product-demo", "sales", "website", "lead-capture", "crm", "mcp"],
+  "keywords": [
+    "interactive demo",
+    "ai demo",
+    "product demo",
+    "saas demo",
+    "product tour",
+    "sales engineering",
+    "presales",
+    "onboarding",
+    "demo automation",
+    "website embed",
+    "lead capture",
+    "crm sync",
+    "navattic alternative",
+    "storylane alternative",
+    "mcp"
+  ],
+  "mcpServers": "./.cursor-plugin/mcp.json"
+}
