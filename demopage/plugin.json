@@ -84,10 +84,10 @@
               "expected_behavior": "Start a readiness job only for approved pages and explain that status reports the asynchronous result."
             },
             {
-              "description": "Read demo results",
-              "prompt": "Summarize my DemoPage results for the last 30 days and identify unanswered buyer questions.",
-              "tools_triggered": "demopage_results",
-              "expected_behavior": "Return only the connected account's funnel, questions, pages kept out, and latest synthetic leads without writing or sending anything."
+              "description": "Read demo results and leads",
+              "prompt": "Summarize my DemoPage results for the last 30 days, then list my demo leads and open the newest one.",
+              "tools_triggered": "demopage_results, demopage_list_leads, demopage_get_lead",
+              "expected_behavior": "Return only the connected account's funnel, questions, and pages kept out, then its synthetic leads (northwind.example) as CRM-ready records and the newest one in full, without writing or sending anything."
             }
           ],
           "negative": [
@@ -110,7 +110,7 @@
         "commerce_description": "This plugin does not sell products, subscriptions, credits, or other goods."
       },
       "publication": {
-        "release_notes": "Adds demopage_get_started (whether DemoPage fits a job, and how to start), the plan and this month's live demos in demopage_status, a tool that records a tailored demo for a new lead before the first call, input examples on every tool, JSON errors with a code and a retryable flag, and idempotency keys so a retried call never runs twice."
+        "release_notes": "Since 0.3.0: demopage_list_leads and demopage_get_lead return demo leads as CRM-ready records, and the new demopage-leads-to-crm skill copies them into a connected CRM after you confirm. demopage_prepare_demo records a demo for a new lead before the first call. demopage_verify_site shows the line that proves you run your website. demopage_status adds the plan and this month's live demos. Every tool has input examples, JSON errors with a retryable flag, and idempotency keys on writes."
       }
     }
   }
