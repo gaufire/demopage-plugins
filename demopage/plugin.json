@@ -48,7 +48,6 @@
         "termsOfServiceURL": "https://demopage.io/terms",
         "defaultPrompt": [
           "Build a live interactive product demo for my SaaS website from this repo.",
-          "Which demo pages failed their browser check, and how do I fix them?",
           "What questions did buyers ask in our website product demo this month?",
           "Export this week's qualified website demo leads to my CRM."
         ],
