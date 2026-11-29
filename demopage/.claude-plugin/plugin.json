@@ -8,6 +8,11 @@
     "url": "https://demopage.io"
   },
   "homepage": "https://demopage.io",
+  "documentationUrl": "https://demopage.io/docs/mcp",
+  "supportUrl": "https://demopage.io/early-access",
+  "privacyPolicyUrl": "https://demopage.io/privacy",
+  "termsOfServiceUrl": "https://demopage.io/terms",
+  "icon": "assets/logo.svg",
   "repository": "https://github.com/gaufire/demopage-plugins",
   "license": "MIT",
   "keywords": [
