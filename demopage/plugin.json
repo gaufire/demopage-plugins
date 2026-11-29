@@ -11,21 +11,26 @@
   "repository": "https://github.com/gaufire/demopage-plugins",
   "license": "MIT",
   "keywords": [
-    "interactive demo",
-    "ai demo",
-    "product demo",
+    "interactive product demo",
+    "interactive demo software",
+    "live product demo",
+    "ai product demo",
+    "ai sales demo",
     "saas demo",
     "product tour",
-    "sales engineering",
-    "presales",
-    "onboarding",
     "demo automation",
+    "book a demo",
+    "presales",
+    "sales engineering",
     "website embed",
     "lead capture",
     "crm sync",
     "navattic alternative",
     "storylane alternative",
-    "mcp"
+    "walnut alternative",
+    "arcade alternative",
+    "supademo alternative",
+    "reprise alternative"
   ],
   "extensions": {
     "com.openai": {
