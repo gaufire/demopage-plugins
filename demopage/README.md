@@ -11,10 +11,13 @@ It works in Cursor, Claude Code, Codex, VS Code, Windsurf, and ChatGPT.
 - **The DemoPage vendor MCP server** at `https://app.demopage.io/mcp` (OAuth 2.1 + PKCE). It acts for your DemoPage account only, after you choose "Sign in with DemoPage" and allow the tool.
 - **The zero-auth public MCP server** at `https://app.demopage.io/mcp/public` (no sign-in or API key). Audits any SaaS website live, looks up 450+ published SaaS grades, compares interactive demo tools, and generates Next.js/React/Webflow embed code.
 - **`create-demopage` skill.** Maps the repo, imports the pages, asks you what to approve, then fixes pages that fail their check.
+- **`demopage-embed` skill.** Wires `<script src="https://app.demopage.io/embed.js">` or `next/script`, configures CSP headers, and verifies the live embed with `@demopage/embed doctor`.
+- **`demopage-website-audit` skill (zero-auth).** Audits any B2B SaaS website's buyer and demo experience via `demopage-public` or `npx @demopage/embed audit` with no login or API key.
 - **`demopage-results` skill.** Summarizes demo visits, leads, and what buyers asked, and suggests which screens to add next.
 - **`demopage-leads-to-crm` skill.** Copies your DemoPage leads into the CRM connected to the same AI tool, as contacts with a note of what each lead saw and asked, after you confirm which ones.
+- **Problem-named skills (`skills.sh`).** `interactive-product-demo`, `ai-sales-engineer-demo-room`, `saas-demo-embed-widget`, `saas-conversion-demo-audit`, and `migrate-from-storylane-navattic`.
 
-The same three guides are offered as prompts by the MCP server, so a tool connected without the plugin gets them too.
+Install all 10 skills in one command with `npx skills add gaufire/demopage-plugins`. The vendor MCP server also offers the account guides as MCP prompts, so a tool connected without the plugin gets them too.
 
 ## What gets sent, and what doesn't
 
@@ -103,9 +106,9 @@ You can see and disconnect every connected tool in the portal, step 6. Resetting
 | `demopage_verify_site` | When the link waits because the sign-up email is not on the website's domain: the one line to publish on the website, and a check for it. |
 | `demopage_get_link` | Your demo link and the embed snippet for your website. |
 | `demopage_results` | The last 30 days of visits, demos, questions, pages kept out, and leads. |
-| `demopage_list_leads` | Leads as CRM-ready records, newest first, to copy into a CRM. Starter and above. |
+| `demopage_list_leads` | Leads as CRM-ready records, newest first, to copy into a CRM. Any paid plan. |
 | `demopage_get_lead` | One lead in full: the record, their newest live demo, and colleagues from the same company. |
-| `demopage_prepare_demo` | Records a demo tailored to a new lead before the first call. Growth and above, with the feature on in Demo settings. |
+| `demopage_prepare_demo` | Records a demo tailored to a new lead before the first call. AI Demo Agent Pro and above, with the feature on in Demo settings. |
 
 Every tool's input schema has examples. Import, approve, check, read the site, and prepare a demo accept an `idempotency_key`: retry with the same key and the first result comes back without running twice. A failed call returns JSON with `ok: false`, a `code`, a `message`, a `docs_url`, and `retryable`.
 

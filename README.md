@@ -15,6 +15,14 @@ Official DemoPage plugins and Model Context Protocol (MCP) server packaging for 
 
 ## Install
 
+### Agent Skills (`skills.sh`)
+
+```bash
+npx skills add gaufire/demopage-plugins
+```
+
+Includes 10 focused skills (5 branded + 5 problem-named): `create-demopage`, `demopage-embed`, `demopage-website-audit` (zero-auth), `demopage-results`, `demopage-leads-to-crm`, `interactive-product-demo`, `ai-sales-engineer-demo-room`, `saas-demo-embed-widget`, `saas-conversion-demo-audit`, and `migrate-from-storylane-navattic`.
+
 ### Claude Code
 
 ```bash
