@@ -4,6 +4,10 @@
     "demopage": {
       "type": "streamable-http",
       "url": "https://app.demopage.io/mcp"
+    },
+    "demopage-public": {
+      "type": "streamable-http",
+      "url": "https://app.demopage.io/mcp/public"
     }
   }
 }
